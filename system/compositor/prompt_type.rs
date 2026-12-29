@@ -157,9 +157,9 @@ impl Face {
 
     /// `s` broken into lines no wider than `max` px at its spaces, as the browser breaks a
     /// paragraph (a word wider than the line stands alone on it): each line's bytes (start, end),
-    /// at most four.
-    pub fn wrap(&self, s: &[u8], max: u32) -> ([(usize, usize); 4], usize) {
-        let mut out = [(0, 0); 4];
+    /// at most eight for installer details.
+    pub fn wrap(&self, s: &[u8], max: u32) -> ([(usize, usize); 8], usize) {
+        let mut out = [(0, 0); 8];
         let (mut n, mut start) = (0, 0);
         while n < out.len() {
             while start < s.len() && s[start] == b' ' {
